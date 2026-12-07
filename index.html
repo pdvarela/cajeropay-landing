@@ -262,7 +262,7 @@
   .final-box h2{max-width:520px}
 
   /* scroll-story hero */
-  .sh{background:var(--cp-ink);color:#fff;position:relative;height:390vh;padding:0}
+  .sh{background:var(--cp-ink);color:#fff;position:relative;height:410vh;padding:0}
   .sh-grid{will-change:opacity,transform}
   /* the next section slides up over the pinned hero like a sheet */
   .after-hero{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;background:#fff;border-radius:32px 32px 0 0;box-shadow:0 -24px 60px rgba(0,0,0,.28)}
@@ -293,7 +293,7 @@
   .sh-hint b{width:1px;height:28px;background:linear-gradient(rgba(255,255,255,.5),transparent);animation:sh-drop 1.8s ease-in-out infinite}
   @keyframes sh-drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
   @media (max-width:960px){
-    .sh{height:390vh}
+    .sh{height:410vh}
     .after-hero{border-radius:24px 24px 0 0}
     .sh-grid{grid-template-columns:1fr;gap:8px}
     .sh-vis{order:-1;width:min(300px,70vw);margin:0 auto}
@@ -1633,7 +1633,9 @@
     // the story uses the scroll until the next section starts covering the hero;
     // the last screen of scroll is the hand-over
     var vh=window.innerHeight, STORY=travel>vh?(travel-vh)/travel:.8;
-    var sp=clamp(cur/STORY), ex=clamp((cur-STORY)/(1-STORY));
+    // the last frame (chat bubble) rests for a fifth of a screen once it has formed, before the hand-over
+    var REST=travel>0?.2*vh/travel:0;
+    var sp=clamp(cur/Math.max(.01,STORY-REST)), ex=clamp((cur-STORY)/(1-STORY));
     var c=textCoord(sp), k=cubeCoord(sp);
     // hand-over: the hero recedes beneath the incoming sheet
     grid.style.transform='translateY('+(-6*ex).toFixed(2)+'vh) scale('+(1-.07*ex).toFixed(4)+')';
