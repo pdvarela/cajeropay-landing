@@ -1,0 +1,8 @@
+# Only the page itself is published. Internal docs (spec, knowledge base, notes) stay local.
+*
+!.gitignore
+!README.md
+!index.html
+!assets/
+assets/*
+!assets/logo-on-dark.svg
